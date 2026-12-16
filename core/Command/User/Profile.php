@@ -179,6 +179,11 @@ class Profile extends Base {
 	}
 
 	private function editProfileProperty(OutputInterface $output, IAccount $userAccount, string $key, string $value): int {
+		if ($value !== '' && !$this->accountManager->isPropertyEnabled($key)) {
+			$output->writeln('<error>The property "' . $key . '" is disabled by account_manager.disabled_properties.</error>');
+			return self::FAILURE;
+		}
+
 		try {
 			$userAccount->getProperty($key)->setValue($value);
 		} catch (PropertyDoesNotExistException $exception) {
