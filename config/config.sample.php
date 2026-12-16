@@ -3442,6 +3442,33 @@ $CONFIG = [
 	'account_manager.default_property_scope' => [],
 
 	/**
+	 * Disable account properties instance-wide, e.g. to collect no more personal
+	 * data than needed. Disabled properties are hidden in the personal settings
+	 * and on the profile, cannot be set by users, admins, the provisioning API,
+	 * LDAP or ``occ``, and are not written to the system address book or
+	 * published to the lookup server.
+	 *
+	 * Values stored before a property was disabled are no longer exposed and
+	 * are removed when the account is next updated. Run
+	 * ``occ user:profile:purge-disabled`` to remove them for all users at once.
+	 *
+	 * Properties that can be disabled: ``additional_mail``, ``address``,
+	 * ``biography``, ``birthdate``, ``bluesky``, ``fediverse``, ``headline``,
+	 * ``organisation``, ``phone``, ``pronouns``, ``role``, ``twitter`` and
+	 * ``website``. Other names are ignored. Display name, primary email and
+	 * avatar cannot be disabled.
+	 *
+	 * Disabling ``additional_mail`` also stops users from choosing an additional
+	 * address as the address notifications are sent to; the primary email is
+	 * used again.
+	 *
+	 * Example: ``['pronouns', 'birthdate', 'twitter', 'bluesky']``
+	 *
+	 * Defaults to ``[]`` (all properties enabled)
+	 */
+	'account_manager.disabled_properties' => [],
+
+	/**
 	 * Enable the deprecated Projects feature, superseded by Related Resources since
 	 * Nextcloud 25.
 	 *
